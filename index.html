@@ -206,125 +206,112 @@ h1{font-size:17vw;margin:10px 0 8px}
 <footer>FEITO COM CARINHO · E UM POUCO DE FUTEBOL</footer>
 </main>
 <script>
-// jogo e botões (substitui o script antigo)
 (() => {
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const secoes = $$('main section');
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-
-function confetti() {
-  for (let i = 0; i < 80; i++) {
-    const el = document.createElement('i');
-    el.className = 'confetti';
-    el.style.left = Math.random() * 100 + 'vw';
-    el.style.animationDuration = 2.5 + Math.random() * 3 + 's';
-    el.style.animationDelay = Math.random() * .8 + 's';
-    el.style.background = ['#1689d5', '#f4f7fb', '#111827', '#8bcaff'][i % 4];
-    document.body.append(el);
-    setTimeout(() => el.remove(), 6500);
+  function confetti() {
+    for (let i = 0; i < 80; i++) {
+      const el = document.createElement('i');
+      el.className = 'confetti';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = 2.5 + Math.random() * 3 + 's';
+      el.style.animationDelay = Math.random() * .8 + 's';
+      el.style.background = ['#1689d5', '#f4f7fb', '#111827', '#8bcaff'][i % 4];
+      document.body.append(el);
+      setTimeout(() => el.remove(), 6500);
+    }
   }
-}
 
-const abrir = $('#open'), secoes = $$('main section');
-abrir.addEventListener('click', () => {
-  secoes.forEach(s => s.classList.remove('hidden'));
-  abrir.textContent = 'Homenagem aberta ✓';
-  abrir.disabled = true;
-  confetti();
-  $('#message').scrollIntoView({ behavior: 'smooth', block: 'center' });
-});
-$('#again').addEventListener('click', () => {
-  secoes.forEach(s => s.classList.add('hidden'));
-  abrir.disabled = false;
-  abrir.textContent = 'Abrir minha homenagem ↓';
-  scrollTo({ top: 0, behavior: 'smooth' });
-});
+  function estoura(x, y, emoji = '💙') {
+    if (calmo) return;
+    for (let i = 0; i < 8; i++) {
+      const p = document.createElement('i');
+      const a = i / 8 * Math.PI * 2;
+      p.className = 'particula';
+      p.textContent = emoji;
+      p.style.cssText = `left:${x}px;top:${y}px;--x:${Math.cos(a) * 90}px;--y:${Math.sin(a) * 90}px`;
+      document.body.append(p);
+      setTimeout(() => p.remove(), 900);
+    }
+  }
 
-})();
-
-// poco.js})();
-
-
-const painelTorcida = $('#crowd-panel');
-const mensagemTorcida = $('#crowd-message');
-$('[data-cheer]').forEach(botao => botao.addEventListener('click', () => {
-  const acao = botao.dataset.cheer;
-  painelTorcida.classList.remove('bandeirao','lights','confetti-mode');
-  void painelTorcida.offsetWidth;
-  if (acao === 'flag') {
-    painelTorcida.classList.add('bandeirao');
-    mensagemTorcida.textContent = 'Bandeirão no alto! A Arena ficou tricolor!';
-  } else if (acao === 'lights') {
-    painelTorcida.classList.add('lights');
-    mensagemTorcida.textContent = 'Olha essa Arena iluminada! É espetáculo tricolor!';
-  } else {
-    painelTorcida.classList.add('confetti-mode');
-    mensagemTorcida.textContent = 'É festa! Hoje a comemoração é toda tua, Pai!';
+  const abrir = $('#open');
+  abrir.addEventListener('click', () => {
+    secoes.forEach(s => s.classList.remove('hidden'));
+    abrir.textContent = 'Homenagem aberta ✓';
+    abrir.disabled = true;
     confetti();
-  }
-  if (navigator.vibrate) navigator.vibrate(acao === 'confetti' ? [60,40,120] : 45);
-}));
-
-// poco.js: interações extras, sem mexer na lógica original
-(() => {
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const vibra = p => navigator.vibrate && navigator.vibrate(p);
-
-function estoura(x, y, emoji = '💙') {
-  if (calmo) return;
-  for (let i = 0; i < 8; i++) {
-    const p = document.createElement('i'), a = i / 8 * Math.PI * 2;
-    p.className = 'particula';
-    p.textContent = emoji;
-    p.style.cssText = `left:${x}px;top:${y}px;--x:${Math.cos(a) * 90}px;--y:${Math.sin(a) * 90}px`;
-    document.body.append(p);
-    setTimeout(() => p.remove(), 900);
-  }
-}
-
-// placar conta do zero
-function conta() {
-  if (calmo) return;
-  [[10, n => n + '/10'], [100, n => n + '%']].forEach(([fim, texto], i) => {
-    const el = $$('.score strong')[i], inicio = performance.now();
-    const passo = t => {
-      const k = Math.max(0, Math.min((t - inicio) / 1400, 1));
-      el.textContent = texto(Math.round(fim * k));
-      if (k < 1) requestAnimationFrame(passo);
-    };
-    requestAnimationFrame(passo);
+    $('#message').scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
-}
 
-// seções aparecem ao chegar na tela
-if ('IntersectionObserver' in window) {
-  document.documentElement.classList.add('poco');
-  const io = new IntersectionObserver(lista => lista.forEach(e => {
-    if (!e.isIntersecting || e.target.classList.contains('seen')) return;
-    e.target.classList.add('seen');
-    if (e.target.id === 'numbers') conta();
-  }), { threshold: .15 });
-  $$('main section').forEach(s => io.observe(s));
-}
-$('#again').addEventListener('click', () => $$('main section').forEach(s => s.classList.remove('seen')));
+  $('#again').addEventListener('click', () => {
+    secoes.forEach(s => {
+      s.classList.add('hidden');
+      s.classList.remove('seen');
+    });
+    abrir.disabled = false;
+    abrir.textContent = 'Abrir minha homenagem ↓';
+    scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
-// camisa, desejos e estrela reagem ao toque
-$('.shirt-wrap').addEventListener('click', e => {
-  const camisa = $('.shirt');
-  camisa.classList.remove('gira');
-  void camisa.offsetWidth; // reinicia a animação
-  camisa.classList.add('gira');
-  estoura(e.clientX, e.clientY);
-  vibra(40);
-});
-$$('.wish').forEach(w => w.addEventListener('click', e => {
-  estoura(e.clientX, e.clientY, w.querySelector('.emoji').textContent);
-  vibra(25);
-}));
-$('.final .star').addEventListener('click', e => estoura(e.clientX, e.clientY, '⭐'));
+  const painelTorcida = $('#crowd-panel');
+  const mensagemTorcida = $('#crowd-message');
+  $$('[data-cheer]').forEach(botao => botao.addEventListener('click', () => {
+    const acao = botao.dataset.cheer;
+    painelTorcida.classList.remove('bandeirao', 'lights', 'confetti-mode');
+    void painelTorcida.offsetWidth;
+    if (acao === 'flag') {
+      painelTorcida.classList.add('bandeirao');
+      mensagemTorcida.textContent = 'Bandeirão no alto! A Arena ficou tricolor!';
+    } else if (acao === 'lights') {
+      painelTorcida.classList.add('lights');
+      mensagemTorcida.textContent = 'Olha essa Arena iluminada! É espetáculo tricolor!';
+    } else {
+      painelTorcida.classList.add('confetti-mode');
+      mensagemTorcida.textContent = 'É festa! Hoje a comemoração é toda tua, Pai!';
+      confetti();
+    }
+    if (navigator.vibrate) navigator.vibrate(acao === 'confetti' ? [60, 40, 120] : 45);
+  }));
 
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('poco');
+    const io = new IntersectionObserver(lista => lista.forEach(e => {
+      if (!e.isIntersecting || e.target.classList.contains('seen')) return;
+      e.target.classList.add('seen');
+      if (e.target.id === 'numbers' && !calmo) {
+        [[10, n => n + '/10'], [100, n => n + '%']].forEach(([fim, texto], i) => {
+          const el = $$('.score strong')[i];
+          const inicio = performance.now();
+          const passo = t => {
+            const k = Math.max(0, Math.min((t - inicio) / 1400, 1));
+            el.textContent = texto(Math.round(fim * k));
+            if (k < 1) requestAnimationFrame(passo);
+          };
+          requestAnimationFrame(passo);
+        });
+      }
+    }), { threshold: .15 });
+    secoes.forEach(s => io.observe(s));
+  }
+
+  $('.shirt-wrap').addEventListener('click', e => {
+    const camisa = $('.shirt');
+    camisa.classList.remove('gira');
+    void camisa.offsetWidth;
+    camisa.classList.add('gira');
+    estoura(e.clientX, e.clientY);
+    if (navigator.vibrate) navigator.vibrate(40);
+  });
+  $$('.wish').forEach(w => w.addEventListener('click', e => {
+    estoura(e.clientX, e.clientY, w.querySelector('.emoji').textContent);
+    if (navigator.vibrate) navigator.vibrate(25);
+  }));
+  $('.final .star').addEventListener('click', e => estoura(e.clientX, e.clientY, '⭐'));
 })();
-</script>})();
 </script>
 </body>
 </html>
