@@ -69,21 +69,6 @@ footer{text-align:center;color:#728ba4;font-size:.72rem;letter-spacing:.12em;mar
 .photo-credit{font-size:.68rem;color:#7f9ab4;margin-top:12px;line-height:1.5}
 .photo-credit a{color:#9bcfff}
 @media(max-width:650px){.photo-gallery{grid-template-columns:1fr 1fr}.photo-card:first-child{grid-column:1/-1}.photo-card img{height:145px}.photo-card:first-child img{height:190px}}
-.penalty-box{margin-top:24px;padding:22px;border-radius:20px;background:linear-gradient(145deg,#0b3150,#071a2d);border:1px solid #ffffff25;text-align:center}
-.goal{position:relative;width:min(100%,520px);height:210px;margin:18px auto 12px;border:7px solid #eaf4ff;border-bottom:0;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 25%);overflow:hidden;box-shadow:0 0 28px #8bcaff22}
-.goal:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 24px,#ffffff22 25px 26px),repeating-linear-gradient(90deg,transparent 0 24px,#ffffff22 25px 26px);opacity:.6}
-.keeper{position:absolute;bottom:0;left:50%;font-size:3.3rem}
-.ball{position:absolute;bottom:8px;left:50%;transition:all .55s cubic-bezier(.2,.8,.2,1);z-index:2}
-.ball.kick-left{left:18%;bottom:145px}
-.ball.kick-center{left:50%;bottom:145px}
-.ball.kick-right{left:82%;bottom:145px}
-.kick-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0}
-.kick-controls button{min-width:105px;padding:12px 18px;background:#dceeff}
-.kick-controls button:disabled{opacity:.4;cursor:not-allowed}
-.kick-result{min-height:54px;color:#d7e9fa;line-height:1.6}
-.kick-count{color:#8bcaff;font-weight:800;letter-spacing:.12em;font-size:.78rem;text-transform:uppercase}
-@media(max-width:520px){.goal{height:170px}.ball.kick-left,.ball.kick-center,.ball.kick-right{bottom:115px}.keeper{font-size:2.7rem}.kick-controls{gap:7px}.kick-controls button{min-width:0;flex:1;padding:12px 10px}}
-
 /* poco.css: carregar depois do <style> do index.html */
 
 /* leveza: sem blur e sem repintar a tela inteira */
@@ -114,21 +99,6 @@ html.poco .seen :is(.wish,.score,.photo-card):nth-child(3){animation-delay:.3s}
 .shirt.gira{animation:gira .9s ease}
 @keyframes gira{to{rotate:y 360deg}}
 
-/* pênalti */
-.ball,.ball.kick-left,.ball.kick-center,.ball.kick-right{transform:none;margin-left:-.6em;width:1.2em;line-height:1.2;text-align:center}
-.ball{font-size:2.6rem;touch-action:none;cursor:grab}
-.ball.kick-left,.ball.kick-center,.ball.kick-right{rotate:720deg;scale:.65}
-.ball.kick-left{rotate:-720deg}
-.keeper{transform:none;margin-left:-.65em;width:1.3em;text-align:center;transition:left .35s,rotate .35s;animation:ginga 1.2s ease-in-out infinite}
-.keeper[style*="18%"]{rotate:-60deg;animation:none}
-.keeper[style*="82%"]{rotate:60deg;animation:none}
-@keyframes ginga{50%{translate:9px 0}}
-.goal:after{content:"Toca no gol ou arrasta a bola ⬆";position:absolute;top:8px;left:0;right:0;font-size:.75rem;color:#b8c7d8}
-.goal.treme{animation:treme .4s 2}
-@keyframes treme{25%{translate:-8px 0}75%{translate:8px 0}}
-.grito{position:fixed;inset:0;z-index:8;display:grid;place-items:center;pointer-events:none;font:900 20vw/1 system-ui,sans-serif;color:#fff;text-shadow:0 0 30px #1689d5,0 6px 0 #000;animation:grito 1.1s forwards}
-@keyframes grito{0%{scale:.2;opacity:0}30%{scale:1.1;opacity:1}75%{scale:1;opacity:1}100%{scale:1.3;opacity:0}}
-
 /* celular em pé (Poco C75) */
 @media (max-width:520px) and (orientation:portrait){
 main{padding:14px 14px calc(40px + env(safe-area-inset-bottom))}
@@ -151,6 +121,23 @@ h1{font-size:17vw;margin:10px 0 8px}
 /* o brilho da camisa não pode roubar o toque do botão */
 .shirt-wrap:before{pointer-events:none}
 #open{position:relative;z-index:2}
+
+/* interação da arquibancada */
+.crowd-panel{position:relative;overflow:hidden;min-height:190px;padding:25px 18px;border-radius:20px;border:1px solid #ffffff30;background:linear-gradient(180deg,#123d62,#07182a 75%);text-align:center;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.crowd-lights{display:flex;justify-content:space-around;gap:12px}
+.crowd-lights span{width:13px;height:13px;border-radius:50%;background:#8bcaff;box-shadow:0 0 18px #8bcaff;opacity:.45}
+.crowd-stands{font-size:clamp(1rem,4vw,1.6rem);white-space:nowrap;transition:transform .5s}
+.crowd-message{font-weight:800;font-size:1.05rem;color:#eaf5ff;min-height:28px}
+.crowd-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.crowd-controls button{background:#e7f3ff;flex:1 1 170px}
+#crowd-panel.ola .crowd-stands{animation:ola-torcida 1.2s ease-in-out 2}
+#crowd-panel.lights .crowd-lights span{animation:brilha .55s ease-in-out 4 alternate;opacity:1}
+#crowd-panel.lights{background:radial-gradient(ellipse at 50% 0%,#247bb0,#07182a 75%)}
+#crowd-panel.confetti-mode{background:linear-gradient(135deg,#075b9d,#f5f7fb22,#101820)}
+@keyframes ola-torcida{0%,100%{transform:translateY(0)}25%{transform:translateY(-16px)}50%{transform:translateY(5px)}75%{transform:translateY(-10px)}}
+@keyframes brilha{to{box-shadow:0 0 34px 12px #8bcaff;transform:scale(1.8)}}
+@media(max-width:520px){.crowd-controls{display:grid;grid-template-columns:1fr}.crowd-controls button{width:100%;min-height:52px}}
+
 </style>
 </head>
 <body>
@@ -185,11 +172,19 @@ h1{font-size:17vw;margin:10px 0 8px}
 <p class="photo-credit">Fotos: <a href="https://ge.globo.com/rs/futebol/times/gremio/" target="_blank" rel="noopener">ge</a>, <a href="https://gauchazh.clicrbs.com.br/" target="_blank" rel="noopener">GZH</a> e <a href="https://www.lance.com.br/gremio/" target="_blank" rel="noopener">Lance!</a>.</p>
 </section>
 
-<section class="extra-section hidden" id="penalty"><div class="section-head"><div class="section-icon">⚽</div><div><div class="label">Desafio especial</div><h2>É hora do pênalti!</h2><p>Três cobranças pra provar que hoje a sorte está do lado tricolor.</p></div></div>
-<div class="penalty-box"><div class="kick-count" id="kick-count">Cobrança 1 de 3</div><div class="goal" aria-label="Gol de futebol"><div class="keeper" id="keeper">🧤</div><div class="ball" id="ball">⚽</div></div>
-<div class="kick-result" id="kick-result" aria-live="polite">Escolhe o canto e bate pro gol, painho!</div>
-<div class="kick-controls"><button type="button" data-shot="left">⬅ Esquerda</button><button type="button" data-shot="center">⬆ Meio</button><button type="button" data-shot="right">Direita ➡</button></div>
-<button type="button" id="reset-kicks" style="background:#8bcaff">Bater de novo ↻</button></div></section>
+<section class="extra-section hidden" id="arquibancada">
+<div class="section-head"><div class="section-icon">🏟️</div><div><div class="label">Comanda a arquibancada</div><h2>A Arena é tua, painho!</h2><p>Escolhe como a torcida vai comemorar. Hoje vale fazer barulho!</p></div></div>
+<div class="crowd-panel" id="crowd-panel">
+  <div class="crowd-lights"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="crowd-stands" aria-hidden="true">🙌　💙　🙌　🤍　🙌　🖤　🙌</div>
+  <div class="crowd-message" id="crowd-message" aria-live="polite">A torcida está esperando teu comando...</div>
+</div>
+<div class="crowd-controls">
+  <button type="button" data-cheer="ola">Fazer a ola 🌊</button>
+  <button type="button" data-cheer="lights">Acender a Arena ✨</button>
+  <button type="button" data-cheer="confetti">Chuva tricolor 🎉</button>
+</div>
+</section>
 
 <section class="extra-section hidden" id="wishes"><div class="section-head"><div class="section-icon">✨</div><div><div class="label">O que importa de verdade</div><h2>Um novo ciclo merece coisas boas.</h2><p>Que não faltem motivos pra sorrir.</p></div></div><div class="wishes">
 <article class="wish"><div class="emoji">💙</div><h3>Saúde e paz</h3><p>Que venham dias tranquilos, energia boa e saúde pra aproveitar cada momento.</p></article>
@@ -238,52 +233,30 @@ $('#again').addEventListener('click', () => {
   scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-const botoes = $$('[data-shot]'), res = $('#kick-result'), cont = $('#kick-count'),
-  goleiro = $('#keeper'), bola = $('#ball'), reset = $('#reset-kicks');
-const posicao = { left: '18%', center: '50%', right: '82%' };
-let chutes = 0, gols = 0, espera;
-
-function proxima() {
-  botoes.forEach(b => b.disabled = false);
-  bola.className = 'ball';
-  goleiro.style.left = '50%';
-}
-
-botoes.forEach(b => b.addEventListener('click', () => {
-  const lado = b.dataset.shot, defesa = Object.keys(posicao)[Math.random() * 3 | 0];
-  const marcou = lado !== defesa;
-  chutes++;
-  if (marcou) gols++;
-  bola.className = 'ball kick-' + lado;
-  goleiro.style.left = posicao[defesa];
-  res.textContent = marcou
-    ? ['GOOOOOOL! Uma pintura!', 'É rede! O goleiro nem viu!', 'Bateu bonito demais!'][Math.random() * 3 | 0]
-    : 'DEFENDEU! O goleiro adivinhou o canto!';
-  botoes.forEach(x => x.disabled = true);
-  espera = setTimeout(() => {
-    if (chutes === 3) {
-      cont.textContent = 'Fim de jogo';
-      res.textContent = (gols === 3 ? 'TRÊS GOLS! Craque demais! ' : gols + ' de 3 gols! ') +
-        (gols >= 2 ? 'A torcida foi à loucura!' : 'O importante é participar — feliz aniversário!');
-      reset.textContent = 'Jogar novamente ↻';
-      confetti();
-    } else {
-      cont.textContent = 'Cobrança ' + (chutes + 1) + ' de 3';
-      res.textContent += ' Próxima cobrança!';
-      proxima();
-    }
-  }, 900);
-}));
-
-reset.addEventListener('click', () => {
-  clearTimeout(espera);
-  chutes = gols = 0;
-  proxima();
-  cont.textContent = 'Cobrança 1 de 3';
-  res.textContent = 'Escolhe o canto e bate pro gol, painho!';
-  reset.textContent = 'Bater de novo ↻';
-});
 })();
+
+// poco.js})();
+
+
+const painelTorcida = $('#crowd-panel');
+const mensagemTorcida = $('#crowd-message');
+$('[data-cheer]').forEach(botao => botao.addEventListener('click', () => {
+  const acao = botao.dataset.cheer;
+  painelTorcida.classList.remove('ola','lights','confetti-mode');
+  void painelTorcida.offsetWidth;
+  if (acao === 'ola') {
+    painelTorcida.classList.add('ola');
+    mensagemTorcida.textContent = 'OLÊ, OLÊ, OLÊ, OLÁÁÁ! A Arena inteira cantando!';
+  } else if (acao === 'lights') {
+    painelTorcida.classList.add('lights');
+    mensagemTorcida.textContent = 'Olha essa Arena iluminada! É espetáculo tricolor!';
+  } else {
+    painelTorcida.classList.add('confetti-mode');
+    mensagemTorcida.textContent = 'É festa! Hoje a comemoração é toda tua, painho!';
+    confetti();
+  }
+  if (navigator.vibrate) navigator.vibrate(acao === 'confetti' ? [60,40,120] : 45);
+}));
 
 // poco.js: interações extras, sem mexer na lógica original
 (() => {
@@ -344,47 +317,8 @@ $$('.wish').forEach(w => w.addEventListener('click', e => {
 }));
 $('.final .star').addEventListener('click', e => estoura(e.clientX, e.clientY, '⭐'));
 
-// comemoração do pênalti
-const gol = $('.goal'), bola = $('#ball');
-$$('[data-shot]').forEach(b => b.addEventListener('click', () => {
-  const marcou = !$('#kick-result').textContent.startsWith('DEFENDEU');
-  setTimeout(() => {
-    const grito = document.createElement('div');
-    grito.className = 'grito';
-    grito.textContent = marcou ? 'GOOOL!' : 'PEGOU!';
-    document.body.append(grito);
-    gol.classList.add('treme');
-    vibra(marcou ? [60, 40, 150] : 200);
-    setTimeout(() => { grito.remove(); gol.classList.remove('treme'); }, 1100);
-  }, 450);
-}));
-
-// chutar tocando no gol ou arrastando a bola
-const chuta = lado => $(`[data-shot="${lado}"]`).click();
-gol.addEventListener('click', e => {
-  if (e.target === bola) return;
-  const r = gol.getBoundingClientRect(), k = (e.clientX - r.left) / r.width;
-  chuta(k < 1 / 3 ? 'left' : k > 2 / 3 ? 'right' : 'center');
-});
-
-let ini = null;
-const solta = () => { ini = null; bola.style.translate = bola.style.transition = ''; };
-bola.addEventListener('pointerdown', e => {
-  ini = { x: e.clientX, y: e.clientY };
-  bola.setPointerCapture(e.pointerId);
-  bola.style.transition = 'none';
-});
-bola.addEventListener('pointermove', e => {
-  if (ini) bola.style.translate = `${(e.clientX - ini.x) * .4}px ${(e.clientY - ini.y) * .4}px`;
-});
-bola.addEventListener('pointerup', e => {
-  if (!ini) return;
-  const dx = e.clientX - ini.x, dy = e.clientY - ini.y;
-  solta();
-  if (dy < -30) chuta(dx < -35 ? 'left' : dx > 35 ? 'right' : 'center');
-});
-bola.addEventListener('pointercancel', solta);
 })();
+</script>})();
 </script>
 </body>
 </html>
