@@ -148,6 +148,9 @@ h1{font-size:17vw;margin:10px 0 8px}
 .kick-controls button{min-height:54px}
 #reset-kicks,#again{width:100%;min-height:52px}
 }
+/* o brilho da camisa não pode roubar o toque do botão */
+.shirt-wrap:before{pointer-events:none}
+#open{position:relative;z-index:2}
 </style>
 </head>
 <body>
@@ -193,4 +196,195 @@ h1{font-size:17vw;margin:10px 0 8px}
 <article class="wish"><div class="emoji">🥳</div><h3>Muitas alegrias</h3><p>Que a vida traga surpresas boas, risadas sinceras e histórias legais pra contar.</p></article>
 <article class="wish"><div class="emoji">🏆</div><h3>Grandes conquistas</h3><p>Que teus planos deem certo e que cada vitória seja comemorada como merece.</p></article></div></section>
 
-<section class="extra-section hidden" id="numbers"><div class="section-head"><div class="section-icon">📊</div><div><div c
+<section class="extra-section hidden" id="numbers"><div class="section-head"><div class="section-icon">📊</div><div><div class="label">Números da partida</div><h2>Uma temporada de respeito.</h2><p>Estatísticas oficiais do carinho — sem recurso ao VAR.</p></div></div><div class="scoreboard"><div class="score"><strong>10/10</strong><span>Nota como pai</span></div><div class="score"><strong>100%</strong><span>Torcida a favor</span></div><div class="score"><strong>∞</strong><span>Carinho da família</span></div></div></section>
+
+<section class="extra-section hidden" id="field"><div class="pitch"><div class="label" style="color:#d4f5e4">Apita o árbitro...</div><h2>Hoje é dia de comemorar!</h2><p>Que o próximo capítulo venha cheio de bons momentos. A torcida continua aqui, hoje e sempre. Feliz aniversário, painho!</p></div></section>
+
+<section class="final hidden" id="final"><div class="star">🏟️ ⭐ 🏟️</div><h2>Tu é nota 10,<br>pai.</h2><p>Feliz aniversário. Te amo! 💙</p><button id="again">Ver de novo ↻</button></section>
+
+<footer>FEITO COM CARINHO · E UM POUCO DE FUTEBOL</footer>
+</main>
+<script>
+// jogo e botões (substitui o script antigo)
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+
+function confetti() {
+  for (let i = 0; i < 80; i++) {
+    const el = document.createElement('i');
+    el.className = 'confetti';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = 2.5 + Math.random() * 3 + 's';
+    el.style.animationDelay = Math.random() * .8 + 's';
+    el.style.background = ['#1689d5', '#f4f7fb', '#111827', '#8bcaff'][i % 4];
+    document.body.append(el);
+    setTimeout(() => el.remove(), 6500);
+  }
+}
+
+const abrir = $('#open'), secoes = $$('main section');
+abrir.addEventListener('click', () => {
+  secoes.forEach(s => s.classList.remove('hidden'));
+  abrir.textContent = 'Homenagem aberta ✓';
+  abrir.disabled = true;
+  confetti();
+  $('#message').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+$('#again').addEventListener('click', () => {
+  secoes.forEach(s => s.classList.add('hidden'));
+  abrir.disabled = false;
+  abrir.textContent = 'Abrir minha homenagem ↓';
+  scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+const botoes = $$('[data-shot]'), res = $('#kick-result'), cont = $('#kick-count'),
+  goleiro = $('#keeper'), bola = $('#ball'), reset = $('#reset-kicks');
+const posicao = { left: '18%', center: '50%', right: '82%' };
+let chutes = 0, gols = 0, espera;
+
+function proxima() {
+  botoes.forEach(b => b.disabled = false);
+  bola.className = 'ball';
+  goleiro.style.left = '50%';
+}
+
+botoes.forEach(b => b.addEventListener('click', () => {
+  const lado = b.dataset.shot, defesa = Object.keys(posicao)[Math.random() * 3 | 0];
+  const marcou = lado !== defesa;
+  chutes++;
+  if (marcou) gols++;
+  bola.className = 'ball kick-' + lado;
+  goleiro.style.left = posicao[defesa];
+  res.textContent = marcou
+    ? ['GOOOOOOL! Uma pintura!', 'É rede! O goleiro nem viu!', 'Bateu bonito demais!'][Math.random() * 3 | 0]
+    : 'DEFENDEU! O goleiro adivinhou o canto!';
+  botoes.forEach(x => x.disabled = true);
+  espera = setTimeout(() => {
+    if (chutes === 3) {
+      cont.textContent = 'Fim de jogo';
+      res.textContent = (gols === 3 ? 'TRÊS GOLS! Craque demais! ' : gols + ' de 3 gols! ') +
+        (gols >= 2 ? 'A torcida foi à loucura!' : 'O importante é participar — feliz aniversário!');
+      reset.textContent = 'Jogar novamente ↻';
+      confetti();
+    } else {
+      cont.textContent = 'Cobrança ' + (chutes + 1) + ' de 3';
+      res.textContent += ' Próxima cobrança!';
+      proxima();
+    }
+  }, 900);
+}));
+
+reset.addEventListener('click', () => {
+  clearTimeout(espera);
+  chutes = gols = 0;
+  proxima();
+  cont.textContent = 'Cobrança 1 de 3';
+  res.textContent = 'Escolhe o canto e bate pro gol, painho!';
+  reset.textContent = 'Bater de novo ↻';
+});
+})();
+
+// poco.js: interações extras, sem mexer na lógica original
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vibra = p => navigator.vibrate && navigator.vibrate(p);
+
+function estoura(x, y, emoji = '💙') {
+  if (calmo) return;
+  for (let i = 0; i < 8; i++) {
+    const p = document.createElement('i'), a = i / 8 * Math.PI * 2;
+    p.className = 'particula';
+    p.textContent = emoji;
+    p.style.cssText = `left:${x}px;top:${y}px;--x:${Math.cos(a) * 90}px;--y:${Math.sin(a) * 90}px`;
+    document.body.append(p);
+    setTimeout(() => p.remove(), 900);
+  }
+}
+
+// placar conta do zero
+function conta() {
+  if (calmo) return;
+  [[10, n => n + '/10'], [100, n => n + '%']].forEach(([fim, texto], i) => {
+    const el = $$('.score strong')[i], inicio = performance.now();
+    const passo = t => {
+      const k = Math.max(0, Math.min((t - inicio) / 1400, 1));
+      el.textContent = texto(Math.round(fim * k));
+      if (k < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  });
+}
+
+// seções aparecem ao chegar na tela
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('poco');
+  const io = new IntersectionObserver(lista => lista.forEach(e => {
+    if (!e.isIntersecting || e.target.classList.contains('seen')) return;
+    e.target.classList.add('seen');
+    if (e.target.id === 'numbers') conta();
+  }), { threshold: .15 });
+  $$('main section').forEach(s => io.observe(s));
+}
+$('#again').addEventListener('click', () => $$('main section').forEach(s => s.classList.remove('seen')));
+
+// camisa, desejos e estrela reagem ao toque
+$('.shirt-wrap').addEventListener('click', e => {
+  const camisa = $('.shirt');
+  camisa.classList.remove('gira');
+  void camisa.offsetWidth; // reinicia a animação
+  camisa.classList.add('gira');
+  estoura(e.clientX, e.clientY);
+  vibra(40);
+});
+$$('.wish').forEach(w => w.addEventListener('click', e => {
+  estoura(e.clientX, e.clientY, w.querySelector('.emoji').textContent);
+  vibra(25);
+}));
+$('.final .star').addEventListener('click', e => estoura(e.clientX, e.clientY, '⭐'));
+
+// comemoração do pênalti
+const gol = $('.goal'), bola = $('#ball');
+$$('[data-shot]').forEach(b => b.addEventListener('click', () => {
+  const marcou = !$('#kick-result').textContent.startsWith('DEFENDEU');
+  setTimeout(() => {
+    const grito = document.createElement('div');
+    grito.className = 'grito';
+    grito.textContent = marcou ? 'GOOOL!' : 'PEGOU!';
+    document.body.append(grito);
+    gol.classList.add('treme');
+    vibra(marcou ? [60, 40, 150] : 200);
+    setTimeout(() => { grito.remove(); gol.classList.remove('treme'); }, 1100);
+  }, 450);
+}));
+
+// chutar tocando no gol ou arrastando a bola
+const chuta = lado => $(`[data-shot="${lado}"]`).click();
+gol.addEventListener('click', e => {
+  if (e.target === bola) return;
+  const r = gol.getBoundingClientRect(), k = (e.clientX - r.left) / r.width;
+  chuta(k < 1 / 3 ? 'left' : k > 2 / 3 ? 'right' : 'center');
+});
+
+let ini = null;
+const solta = () => { ini = null; bola.style.translate = bola.style.transition = ''; };
+bola.addEventListener('pointerdown', e => {
+  ini = { x: e.clientX, y: e.clientY };
+  bola.setPointerCapture(e.pointerId);
+  bola.style.transition = 'none';
+});
+bola.addEventListener('pointermove', e => {
+  if (ini) bola.style.translate = `${(e.clientX - ini.x) * .4}px ${(e.clientY - ini.y) * .4}px`;
+});
+bola.addEventListener('pointerup', e => {
+  if (!ini) return;
+  const dx = e.clientX - ini.x, dy = e.clientY - ini.y;
+  solta();
+  if (dy < -30) chuta(dx < -35 ? 'left' : dx > 35 ? 'right' : 'center');
+});
+bola.addEventListener('pointercancel', solta);
+})();
+</script>
+</body>
+</html>
