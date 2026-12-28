@@ -73,6 +73,21 @@ footer{text-align:center;color:#728ba4;font-size:.72rem;letter-spacing:.12em;mar
 .photo-credit a{color:#9bcfff}
 @media(max-width:650px){.photo-gallery{grid-template-columns:1fr 1fr}.photo-card:first-child{grid-column:1/-1}.photo-card img{height:145px}.photo-card:first-child img{height:190px}}
 
+
+.penalty-box{margin-top:24px;padding:22px;border-radius:20px;background:linear-gradient(145deg,#0b3150,#071a2d);border:1px solid #ffffff25;text-align:center}
+.goal{position:relative;width:min(100%,520px);height:210px;margin:18px auto 12px;border:7px solid #eaf4ff;border-bottom:0;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 25%);overflow:hidden;box-shadow:0 0 28px #8bcaff22}
+.goal:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 24px,#ffffff22 25px 26px),repeating-linear-gradient(90deg,transparent 0 24px,#ffffff22 25px 26px);opacity:.6}
+.keeper{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:3.3rem;transition:left .35s ease}
+.ball{position:absolute;bottom:8px;left:50%;font-size:2rem;transform:translateX(-50%);transition:all .55s cubic-bezier(.2,.8,.2,1);z-index:2}
+.ball.kick-left{left:18%;bottom:145px;transform:translateX(-50%) scale(.65)}
+.ball.kick-center{left:50%;bottom:145px;transform:translateX(-50%) scale(.65)}
+.ball.kick-right{left:82%;bottom:145px;transform:translateX(-50%) scale(.65)}
+.kick-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0}
+.kick-controls button{min-width:105px;padding:12px 18px;background:#dceeff}
+.kick-controls button:disabled{opacity:.4;cursor:not-allowed}
+.kick-result{min-height:54px;color:#d7e9fa;line-height:1.6}
+.kick-count{color:#8bcaff;font-weight:800;letter-spacing:.12em;font-size:.78rem;text-transform:uppercase}
+@media(max-width:520px){.goal{height:170px}.ball.kick-left,.ball.kick-center,.ball.kick-right{bottom:115px}.keeper{font-size:2.7rem}.kick-controls{gap:7px}.kick-controls button{min-width:0;flex:1;padding:12px 10px}}
 </style>
 </head>
 <body>
@@ -104,7 +119,13 @@ footer{text-align:center;color:#728ba4;font-size:.72rem;letter-spacing:.12em;mar
 </div>
 <p class="photo-credit">Fotos: <a href="https://ge.globo.com/rs/futebol/times/gremio/" target="_blank" rel="noopener">ge</a>, <a href="https://gauchazh.clicrbs.com.br/" target="_blank" rel="noopener">GZH</a> e <a href="https://www.lance.com.br/gremio/" target="_blank" rel="noopener">Lance!</a>.</p>
 </section>
-<section class="extra-section hidden" id="wishes"><div class="section-head"><div class="section-icon">✨</div><div><div class="label">O que importa de verdade</div><h2>Um novo ciclo merece coisas boas.</h2><p>Que não faltem motivos pra sorrir.</p></div></div><div class="wishes">
+
+<section class="extra-section hidden" id="penalty"><div class="section-head"><div class="section-icon">⚽</div><div><div class="label">Desafio especial</div><h2>É hora do pênalti!</h2><p>Três cobranças pra provar que hoje a sorte está do lado tricolor.</p></div></div>
+<div class="penalty-box"><div class="kick-count" id="kick-count">Cobrança 1 de 3</div><div class="goal" aria-label="Gol de futebol"><div class="keeper" id="keeper">🧤</div><div class="ball" id="ball">⚽</div></div>
+<div class="kick-result" id="kick-result" aria-live="polite">Escolhe o canto e bate pro gol, painho!</div>
+<div class="kick-controls"><button type="button" data-shot="left">⬅ Esquerda</button><button type="button" data-shot="center">⬆ Meio</button><button type="button" data-shot="right">Direita ➡</button></div>
+<button type="button" id="reset-kicks" style="background:#8bcaff">Bater de novo ↻</button></div></section>
+\n<section class="extra-section hidden" id="wishes"><div class="section-head"><div class="section-icon">✨</div><div><div class="label">O que importa de verdade</div><h2>Um novo ciclo merece coisas boas.</h2><p>Que não faltem motivos pra sorrir.</p></div></div><div class="wishes">
 <article class="wish"><div class="emoji">💙</div><h3>Saúde e paz</h3><p>Que venham dias tranquilos, energia boa e saúde pra aproveitar cada momento.</p></article>
 <article class="wish"><div class="emoji">🥳</div><h3>Muitas alegrias</h3><p>Que a vida traga surpresas boas, risadas sinceras e histórias legais pra contar.</p></article>
 <article class="wish"><div class="emoji">🏆</div><h3>Grandes conquistas</h3><p>Que teus planos deem certo e que cada vitória seja comemorada como merece.</p></article></div></section>
@@ -114,9 +135,15 @@ footer{text-align:center;color:#728ba4;font-size:.72rem;letter-spacing:.12em;mar
 <footer>FEITO COM CARINHO · E UM POUCO DE FUTEBOL</footer>
 </main>
 <script>
-const openBtn=document.getElementById('open'),message=document.getElementById('message'),finalSection=document.getElementById('final'),extraSections=['gremio-gallery','wishes','numbers','field'].map(id=>document.getElementById(id));
+const openBtn=document.getElementById('open'),message=document.getElementById('message'),finalSection=document.getElementById('final'),extraSections=['gremio-gallery','penalty','wishes','numbers','field'].map(id=>document.getElementById(id));
 function confetti(){for(let i=0;i<110;i++){const el=document.createElement('i');el.className='confetti';el.style.left=Math.random()*100+'vw';el.style.animationDuration=(2.5+Math.random()*3)+'s';el.style.animationDelay=Math.random()*.8+'s';el.style.background=['#1689d5','#f4f7fb','#111827','#8bcaff'][i%4];document.body.appendChild(el);setTimeout(()=>el.remove(),6500)}}
 openBtn.addEventListener('click',()=>{message.classList.remove('hidden');message.classList.add('reveal');extraSections.forEach((section,i)=>{section.classList.remove('hidden');section.classList.add('reveal');section.style.animationDelay=(.15*(i+1))+'s'});finalSection.classList.remove('hidden');finalSection.classList.add('reveal');openBtn.textContent='Homenagem aberta ✓';openBtn.disabled=true;confetti();message.scrollIntoView({behavior:'smooth',block:'center'})});
-document.getElementById('again').addEventListener('click',()=>{message.classList.add('hidden');extraSections.forEach(section=>section.classList.add('hidden'));finalSection.classList.add('hidden');openBtn.disabled=false;openBtn.textContent='Abrir minha homenagem ↓';window.scrollTo({top:0,behavior:'smooth'})});
+
+const kickButtons=[...document.querySelectorAll('[data-shot]')],kickResult=document.getElementById('kick-result'),kickCount=document.getElementById('kick-count'),keeper=document.getElementById('keeper'),ball=document.getElementById('ball'),resetKicks=document.getElementById('reset-kicks');
+let shots=0,goals=0,finished=false;
+function resetPenalty(){shots=0;goals=0;finished=false;kickButtons.forEach(b=>b.disabled=false);ball.className='ball';keeper.style.left='50%';kickCount.textContent='Cobrança 1 de 3';kickResult.textContent='Escolhe o canto e bate pro gol, painho!';}
+kickButtons.forEach(btn=>btn.addEventListener('click',()=>{if(finished)return;const shot=btn.dataset.shot,save=['left','center','right'][Math.floor(Math.random()*3)];shots++;ball.className='ball kick-'+shot;keeper.style.left=save==='left'?'18%':save==='right'?'82%':'50%';const scored=shot!==save;if(scored){goals++;kickResult.textContent=['GOOOOOOL! Uma pintura!','É rede! O goleiro nem viu!','Bateu bonito demais!'][Math.floor(Math.random()*3)];}else{kickResult.textContent='DEFENDEU! O goleiro adivinhou o canto!';}kickButtons.forEach(b=>b.disabled=true);setTimeout(()=>{if(shots===3){finished=true;kickCount.textContent='Fim de jogo';kickResult.textContent=(goals===3?'TRÊS GOLS! Craque demais! ':goals+' de 3 gols! ')+(goals>=2?'A torcida foi à loucura!':'O importante é participar — feliz aniversário!');confetti();resetKicks.textContent='Jogar novamente ↻';}else{kickCount.textContent='Cobrança '+(shots+1)+' de 3';kickResult.textContent+=' Próxima cobrança!';kickButtons.forEach(b=>b.disabled=false);ball.className='ball';keeper.style.left='50%';}},900);}));
+resetKicks.addEventListener('click',()=>{resetPenalty();resetKicks.textContent='Bater de novo ↻';});
+\ndocument.getElementById('again').addEventListener('click',()=>{message.classList.add('hidden');extraSections.forEach(section=>section.classList.add('hidden'));finalSection.classList.add('hidden');openBtn.disabled=false;openBtn.textContent='Abrir minha homenagem ↓';window.scrollTo({top:0,behavior:'smooth'})});
 </script>
 </body></html>
