@@ -11,13 +11,12 @@
 body{margin:0;background:var(--deep);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#123b63 0%,transparent 55%),linear-gradient(135deg,#061426,#071d35 55%,#050c17);z-index:-2}
 .stadium{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.45;background:linear-gradient(180deg,transparent 55%,#07111f 100%),repeating-linear-gradient(90deg,transparent 0 9%,#ffffff08 9.1% 9.3%);mask-image:linear-gradient(to bottom,black,transparent 85%)}
-.light{position:fixed;top:-15vh;width:35vw;height:60vh;filter:blur(45px);opacity:.12;background:#d8f0ff;pointer-events:none;z-index:-1}
-.light.left{left:-15vw;transform:rotate(25deg);animation:spotlight-left 8s ease-in-out infinite alternate}
-.light.right{right:-15vw;transform:rotate(-25deg);animation:spotlight-right 9s ease-in-out infinite alternate}
+.light{position:fixed;top:-15vh;height:60vh;opacity:.12;pointer-events:none;z-index:-1}
+.light.left{left:-15vw;animation:spotlight-left 8s ease-in-out infinite alternate}
+.light.right{right:-15vw;animation:spotlight-right 9s ease-in-out infinite alternate}
 @keyframes spotlight-left{from{transform:translate(-4vw,-2vh) rotate(18deg);opacity:.08}to{transform:translate(22vw,9vh) rotate(38deg);opacity:.25}}
 @keyframes spotlight-right{from{transform:translate(5vw,-1vh) rotate(-35deg);opacity:.08}to{transform:translate(-24vw,12vh) rotate(-15deg);opacity:.24}}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.13;background:repeating-linear-gradient(115deg,transparent 0 13%,#b8e5ff 13.1%,transparent 13.35% 27%);mask-image:linear-gradient(to bottom,#000,transparent 72%);animation:light-sweep 18s linear infinite}
-@keyframes light-sweep{from{background-position:0 0}to{background-position:100vw 0}}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.13;background:repeating-linear-gradient(115deg,transparent 0 13%,#b8e5ff 13.1%,transparent 13.35% 27%);mask-image:linear-gradient(to bottom,#000,transparent 72%)}
 main{max-width:1040px;margin:auto;padding:24px 20px 70px}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#c6d7e8}
 .crest{width:42px;height:42px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;box-shadow:0 0 25px #1689e855}
@@ -39,7 +38,7 @@ h1{font-size:clamp(2.7rem,10vw,6.1rem);line-height:.98;letter-spacing:-.065em;ma
 button{border:0;border-radius:999px;padding:15px 24px;background:#f5f8fc;color:#09213a;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 8px 30px #0005;transition:.2s}
 button:hover{transform:translateY(-2px);box-shadow:0 12px 35px #1689c955}button#open{animation:button-glow 2.8s ease-in-out infinite}@keyframes button-glow{50%{box-shadow:0 8px 38px #1689c988,0 0 0 7px #1689c91a}}button:focus-visible{outline:3px solid #8bcaff;outline-offset:4px}
 .scroll{margin-top:35px;color:#8ea8c1;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
-section.message{margin:15px auto 0;padding:clamp(25px,6vw,48px);border:1px solid #ffffff20;border-radius:25px;background:linear-gradient(145deg,#ffffff10,#ffffff05);box-shadow:0 25px 70px #0003;backdrop-filter:blur(10px)}
+section.message{margin:15px auto 0;padding:clamp(25px,6vw,48px);border:1px solid #ffffff20;border-radius:25px;background:linear-gradient(145deg,#ffffff10,#ffffff05);box-shadow:0 25px 70px #0003}
 .label{color:#8bcaff;text-transform:uppercase;letter-spacing:.2em;font-size:.7rem;font-weight:800}
 h2{font-size:clamp(1.8rem,6vw,3rem);letter-spacing:-.04em;margin:12px 0 20px}
 .message p{color:#d4deea;font-size:1.06rem;line-height:1.9;margin:0 0 15px}
@@ -51,14 +50,12 @@ h2{font-size:clamp(1.8rem,6vw,3rem);letter-spacing:-.04em;margin:12px 0 20px}
 .scoreboard{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.score{padding:22px 12px;text-align:center;border-radius:16px;background:linear-gradient(145deg,#0c3153,#091c32);border:1px solid #ffffff1c}.score strong{display:block;font-size:clamp(1.8rem,5vw,2.8rem);color:#8bcaff;letter-spacing:-.05em}.score span{font-size:.72rem;letter-spacing:.12em;color:#b8c7d8;text-transform:uppercase}
 .pitch{position:relative;overflow:hidden;border:1px solid #ffffff22;border-radius:22px;padding:30px 20px;text-align:center;background:repeating-linear-gradient(90deg,#0b573e 0 12.5%,#0d6345 12.5% 25%);box-shadow:inset 0 0 60px #001b14}.pitch:before{content:"";position:absolute;inset:12px;border:1px solid #ffffff55;border-radius:14px;pointer-events:none}.pitch:after{content:"";position:absolute;left:50%;top:12px;bottom:12px;border-left:1px solid #ffffff55}.pitch>*{position:relative;z-index:1}.pitch h2{margin:0 0 10px}.pitch p{max-width:570px;margin:0 auto;color:#e2f5eb;line-height:1.8}
 @media(max-width:650px){.wishes{grid-template-columns:1fr}.wish{display:grid;grid-template-columns:44px 1fr;column-gap:12px}.wish .emoji{grid-row:span 2}.wish h3{margin:0 0 5px}.scoreboard{gap:7px}.score{padding:17px 6px}.score span{font-size:.61rem}}
-.final{padding:75px 10px 30px;text-align:center}.final .star{display:inline-block;animation:star-bounce 2.4s ease-in-out infinite}@keyframes star-bounce{50%{transform:translateY(-10px) rotate(5deg);filter:drop-shadow(0 0 15px #8bcaff)}}.final .star{font-size:2rem}.final h2{font-size:clamp(2.2rem,8vw,4rem);margin:12px 0}.final p{color:var(--muted);line-height:1.7}
+.final{padding:75px 10px 30px;text-align:center}.final .star{display:inline-block;font-size:2rem;animation:star-bounce 2.4s ease-in-out infinite}@keyframes star-bounce{50%{transform:translateY(-10px) rotate(5deg);filter:drop-shadow(0 0 15px #8bcaff)}}.final h2{font-size:clamp(2.2rem,8vw,4rem);margin:12px 0}.final p{color:var(--muted);line-height:1.7}
 footer{text-align:center;color:#728ba4;font-size:.72rem;letter-spacing:.12em;margin-top:35px}
-.hidden{display:none}.reveal{animation:appear .8s ease both}
-@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hidden{display:none}
 .confetti{position:fixed;top:-20px;width:7px;height:12px;pointer-events:none;z-index:5;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-
 .photo-hero{width:min(100%,820px);height:clamp(190px,34vw,330px);margin:28px auto 0;position:relative;overflow:hidden;border-radius:24px;border:1px solid #ffffff35;box-shadow:0 25px 65px #0008}
 .photo-hero img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.08)}
 .photo-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#04101fe8,transparent 72%),linear-gradient(90deg,#06142655,transparent 65%)}
@@ -72,22 +69,85 @@ footer{text-align:center;color:#728ba4;font-size:.72rem;letter-spacing:.12em;mar
 .photo-credit{font-size:.68rem;color:#7f9ab4;margin-top:12px;line-height:1.5}
 .photo-credit a{color:#9bcfff}
 @media(max-width:650px){.photo-gallery{grid-template-columns:1fr 1fr}.photo-card:first-child{grid-column:1/-1}.photo-card img{height:145px}.photo-card:first-child img{height:190px}}
-
-
 .penalty-box{margin-top:24px;padding:22px;border-radius:20px;background:linear-gradient(145deg,#0b3150,#071a2d);border:1px solid #ffffff25;text-align:center}
 .goal{position:relative;width:min(100%,520px);height:210px;margin:18px auto 12px;border:7px solid #eaf4ff;border-bottom:0;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 25%);overflow:hidden;box-shadow:0 0 28px #8bcaff22}
 .goal:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 24px,#ffffff22 25px 26px),repeating-linear-gradient(90deg,transparent 0 24px,#ffffff22 25px 26px);opacity:.6}
-.keeper{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:3.3rem;transition:left .35s ease}
-.ball{position:absolute;bottom:8px;left:50%;font-size:2rem;transform:translateX(-50%);transition:all .55s cubic-bezier(.2,.8,.2,1);z-index:2}
-.ball.kick-left{left:18%;bottom:145px;transform:translateX(-50%) scale(.65)}
-.ball.kick-center{left:50%;bottom:145px;transform:translateX(-50%) scale(.65)}
-.ball.kick-right{left:82%;bottom:145px;transform:translateX(-50%) scale(.65)}
+.keeper{position:absolute;bottom:0;left:50%;font-size:3.3rem}
+.ball{position:absolute;bottom:8px;left:50%;transition:all .55s cubic-bezier(.2,.8,.2,1);z-index:2}
+.ball.kick-left{left:18%;bottom:145px}
+.ball.kick-center{left:50%;bottom:145px}
+.ball.kick-right{left:82%;bottom:145px}
 .kick-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0}
 .kick-controls button{min-width:105px;padding:12px 18px;background:#dceeff}
 .kick-controls button:disabled{opacity:.4;cursor:not-allowed}
 .kick-result{min-height:54px;color:#d7e9fa;line-height:1.6}
 .kick-count{color:#8bcaff;font-weight:800;letter-spacing:.12em;font-size:.78rem;text-transform:uppercase}
 @media(max-width:520px){.goal{height:170px}.ball.kick-left,.ball.kick-center,.ball.kick-right{bottom:115px}.keeper{font-size:2.7rem}.kick-controls{gap:7px}.kick-controls button{min-width:0;flex:1;padding:12px 10px}}
+
+/* poco.css: carregar depois do <style> do index.html */
+
+/* leveza: sem blur e sem repintar a tela inteira */
+.light{filter:none;width:70vw;background:radial-gradient(closest-side,#d8f0ff,transparent)}
+body:after{animation:none}
+section.message{backdrop-filter:none}
+button,.wish,.shirt-wrap,.goal{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;cursor:pointer}
+button:active,.wish:active{scale:.94}
+
+/* entrada da capa */
+.hero>:not(.shirt-wrap){animation:sobe .7s cubic-bezier(.2,.8,.2,1) backwards}
+.hero>:nth-child(2){animation-delay:.12s}
+.hero>:nth-child(3){animation-delay:.24s}
+.hero>:nth-child(4){animation-delay:.36s}
+@keyframes sobe{from{opacity:0;translate:0 30px}}
+
+/* seções entram quando aparecem na tela */
+html.poco main section{opacity:0;translate:0 44px;scale:.96;transition:opacity .6s,translate .6s cubic-bezier(.2,.8,.2,1),scale .6s}
+html.poco main section.seen{opacity:1;translate:0 0;scale:1}
+html.poco main section.reveal{animation:none}
+html.poco .seen :is(.wish,.score,.photo-card){animation:sobe .6s backwards}
+html.poco .seen :is(.wish,.score,.photo-card):nth-child(2){animation-delay:.15s}
+html.poco .seen :is(.wish,.score,.photo-card):nth-child(3){animation-delay:.3s}
+
+/* toques */
+.particula{position:fixed;z-index:9;pointer-events:none;font-style:normal;font-size:1.4rem;animation:voa .9s ease-out forwards}
+@keyframes voa{to{translate:var(--x) var(--y);rotate:200deg;opacity:0}}
+.shirt.gira{animation:gira .9s ease}
+@keyframes gira{to{rotate:y 360deg}}
+
+/* pênalti */
+.ball,.ball.kick-left,.ball.kick-center,.ball.kick-right{transform:none;margin-left:-.6em;width:1.2em;line-height:1.2;text-align:center}
+.ball{font-size:2.6rem;touch-action:none;cursor:grab}
+.ball.kick-left,.ball.kick-center,.ball.kick-right{rotate:720deg;scale:.65}
+.ball.kick-left{rotate:-720deg}
+.keeper{transform:none;margin-left:-.65em;width:1.3em;text-align:center;transition:left .35s,rotate .35s;animation:ginga 1.2s ease-in-out infinite}
+.keeper[style*="18%"]{rotate:-60deg;animation:none}
+.keeper[style*="82%"]{rotate:60deg;animation:none}
+@keyframes ginga{50%{translate:9px 0}}
+.goal:after{content:"Toca no gol ou arrasta a bola ⬆";position:absolute;top:8px;left:0;right:0;font-size:.75rem;color:#b8c7d8}
+.goal.treme{animation:treme .4s 2}
+@keyframes treme{25%{translate:-8px 0}75%{translate:8px 0}}
+.grito{position:fixed;inset:0;z-index:8;display:grid;place-items:center;pointer-events:none;font:900 20vw/1 system-ui,sans-serif;color:#fff;text-shadow:0 0 30px #1689d5,0 6px 0 #000;animation:grito 1.1s forwards}
+@keyframes grito{0%{scale:.2;opacity:0}30%{scale:1.1;opacity:1}75%{scale:1;opacity:1}100%{scale:1.3;opacity:0}}
+
+/* celular em pé (Poco C75) */
+@media (max-width:520px) and (orientation:portrait){
+main{padding:14px 14px calc(40px + env(safe-area-inset-bottom))}
+.hero{min-height:calc(100svh - 70px);padding:8px 0}
+h1{font-size:17vw;margin:10px 0 8px}
+.subtitle{font-size:.95rem;line-height:1.5}
+.photo-hero{height:17svh;margin-top:14px}
+.shirt-wrap{margin:14px auto;zoom:.85}
+#open{width:100%;padding:18px}
+.scroll{display:none}
+.message p{line-height:1.75}
+.photo-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.photo-gallery .photo-card{flex:0 0 84%;scroll-snap-align:center}
+.photo-gallery .photo-card img{height:240px}
+.goal{height:220px}
+.ball.kick-left,.ball.kick-center,.ball.kick-right{bottom:150px}
+.kick-controls button{min-height:54px}
+#reset-kicks,#again{width:100%;min-height:52px}
+}
 </style>
 </head>
 <body>
@@ -102,6 +162,7 @@ footer{text-align:center;color:#728ba4;font-size:.72rem;letter-spacing:.12em;mar
 <div class="shirt-wrap" aria-label="Camisa tricolor número 10"><div class="shirt"><div class="shirt-name">PAI</div><div class="shirt-number">10</div></div></div>
 <button id="open">Abrir minha homenagem ↓</button><div class="scroll">Preparado para a surpresa?</div>
 </header>
+
 <section class="message hidden" id="message">
 <div class="label">Fora das quatro linhas</div><h2>Hoje o craque é tu.</h2>
 <p>Pai, feliz aniversário!</p>
@@ -110,6 +171,7 @@ footer{text-align:center;color:#728ba4;font-size:.72rem;letter-spacing:.12em;mar
 <p>Tu merece um baita dia. Aproveita muito!</p>
 <p class="signature">Com carinho, do teu filho. <span>💙🤍🖤</span></p>
 </section>
+
 <section class="extra-section hidden" id="gremio-gallery">
 <div class="section-head"><div class="section-icon">🏟️</div><div><div class="label">Paixão tricolor</div><h2>Tem coisas que não se explicam.</h2><p>Se sentem. Se cantam. Se levam pra vida.</p></div></div>
 <div class="photo-gallery">
@@ -125,25 +187,10 @@ footer{text-align:center;color:#728ba4;font-size:.72rem;letter-spacing:.12em;mar
 <div class="kick-result" id="kick-result" aria-live="polite">Escolhe o canto e bate pro gol, painho!</div>
 <div class="kick-controls"><button type="button" data-shot="left">⬅ Esquerda</button><button type="button" data-shot="center">⬆ Meio</button><button type="button" data-shot="right">Direita ➡</button></div>
 <button type="button" id="reset-kicks" style="background:#8bcaff">Bater de novo ↻</button></div></section>
-\n<section class="extra-section hidden" id="wishes"><div class="section-head"><div class="section-icon">✨</div><div><div class="label">O que importa de verdade</div><h2>Um novo ciclo merece coisas boas.</h2><p>Que não faltem motivos pra sorrir.</p></div></div><div class="wishes">
+
+<section class="extra-section hidden" id="wishes"><div class="section-head"><div class="section-icon">✨</div><div><div class="label">O que importa de verdade</div><h2>Um novo ciclo merece coisas boas.</h2><p>Que não faltem motivos pra sorrir.</p></div></div><div class="wishes">
 <article class="wish"><div class="emoji">💙</div><h3>Saúde e paz</h3><p>Que venham dias tranquilos, energia boa e saúde pra aproveitar cada momento.</p></article>
 <article class="wish"><div class="emoji">🥳</div><h3>Muitas alegrias</h3><p>Que a vida traga surpresas boas, risadas sinceras e histórias legais pra contar.</p></article>
 <article class="wish"><div class="emoji">🏆</div><h3>Grandes conquistas</h3><p>Que teus planos deem certo e que cada vitória seja comemorada como merece.</p></article></div></section>
-<section class="extra-section hidden" id="numbers"><div class="section-head"><div class="section-icon">📊</div><div><div class="label">Números da partida</div><h2>Uma temporada de respeito.</h2><p>Estatísticas oficiais do carinho — sem recurso ao VAR.</p></div></div><div class="scoreboard"><div class="score"><strong>10/10</strong><span>Nota como pai</span></div><div class="score"><strong>100%</strong><span>Torcida a favor</span></div><div class="score"><strong>∞</strong><span>Carinho da família</span></div></div></section>
-<section class="extra-section hidden" id="field"><div class="pitch"><div class="label" style="color:#d4f5e4">Apita o árbitro...</div><h2>Hoje é dia de comemorar!</h2><p>Que o próximo capítulo venha cheio de bons momentos. A torcida continua aqui, hoje e sempre. Feliz aniversário, painho!</p></div></section>
-<section class="final hidden" id="final"><div class="star">🏟️ ⭐ 🏟️</div><h2>Tu é nota 10,<br>pai.</h2><p>Feliz aniversário. Te amo! 💙</p><button id="again">Ver de novo ↻</button></section>
-<footer>FEITO COM CARINHO · E UM POUCO DE FUTEBOL</footer>
-</main>
-<script>
-const openBtn=document.getElementById('open'),message=document.getElementById('message'),finalSection=document.getElementById('final'),extraSections=['gremio-gallery','penalty','wishes','numbers','field'].map(id=>document.getElementById(id));
-function confetti(){for(let i=0;i<110;i++){const el=document.createElement('i');el.className='confetti';el.style.left=Math.random()*100+'vw';el.style.animationDuration=(2.5+Math.random()*3)+'s';el.style.animationDelay=Math.random()*.8+'s';el.style.background=['#1689d5','#f4f7fb','#111827','#8bcaff'][i%4];document.body.appendChild(el);setTimeout(()=>el.remove(),6500)}}
-openBtn.addEventListener('click',()=>{message.classList.remove('hidden');message.classList.add('reveal');extraSections.forEach((section,i)=>{section.classList.remove('hidden');section.classList.add('reveal');section.style.animationDelay=(.15*(i+1))+'s'});finalSection.classList.remove('hidden');finalSection.classList.add('reveal');openBtn.textContent='Homenagem aberta ✓';openBtn.disabled=true;confetti();message.scrollIntoView({behavior:'smooth',block:'center'})});
 
-const kickButtons=[...document.querySelectorAll('[data-shot]')],kickResult=document.getElementById('kick-result'),kickCount=document.getElementById('kick-count'),keeper=document.getElementById('keeper'),ball=document.getElementById('ball'),resetKicks=document.getElementById('reset-kicks');
-let shots=0,goals=0,finished=false;
-function resetPenalty(){shots=0;goals=0;finished=false;kickButtons.forEach(b=>b.disabled=false);ball.className='ball';keeper.style.left='50%';kickCount.textContent='Cobrança 1 de 3';kickResult.textContent='Escolhe o canto e bate pro gol, painho!';}
-kickButtons.forEach(btn=>btn.addEventListener('click',()=>{if(finished)return;const shot=btn.dataset.shot,save=['left','center','right'][Math.floor(Math.random()*3)];shots++;ball.className='ball kick-'+shot;keeper.style.left=save==='left'?'18%':save==='right'?'82%':'50%';const scored=shot!==save;if(scored){goals++;kickResult.textContent=['GOOOOOOL! Uma pintura!','É rede! O goleiro nem viu!','Bateu bonito demais!'][Math.floor(Math.random()*3)];}else{kickResult.textContent='DEFENDEU! O goleiro adivinhou o canto!';}kickButtons.forEach(b=>b.disabled=true);setTimeout(()=>{if(shots===3){finished=true;kickCount.textContent='Fim de jogo';kickResult.textContent=(goals===3?'TRÊS GOLS! Craque demais! ':goals+' de 3 gols! ')+(goals>=2?'A torcida foi à loucura!':'O importante é participar — feliz aniversário!');confetti();resetKicks.textContent='Jogar novamente ↻';}else{kickCount.textContent='Cobrança '+(shots+1)+' de 3';kickResult.textContent+=' Próxima cobrança!';kickButtons.forEach(b=>b.disabled=false);ball.className='ball';keeper.style.left='50%';}},900);}));
-resetKicks.addEventListener('click',()=>{resetPenalty();resetKicks.textContent='Bater de novo ↻';});
-\ndocument.getElementById('again').addEventListener('click',()=>{message.classList.add('hidden');extraSections.forEach(section=>section.classList.add('hidden'));finalSection.classList.add('hidden');openBtn.disabled=false;openBtn.textContent='Abrir minha homenagem ↓';window.scrollTo({top:0,behavior:'smooth'})});
-</script>
-</body></html>
+<section class="extra-section hidden" id="numbers"><div class="section-head"><div class="section-icon">📊</div><div><div c
