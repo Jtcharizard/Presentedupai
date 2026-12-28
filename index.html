@@ -18,7 +18,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background:rad
 @keyframes spotlight-right{from{transform:translate(5vw,-1vh) rotate(-35deg);opacity:.08}to{transform:translate(-24vw,12vh) rotate(-15deg);opacity:.24}}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.13;background:repeating-linear-gradient(115deg,transparent 0 13%,#b8e5ff 13.1%,transparent 13.35% 27%);mask-image:linear-gradient(to bottom,#000,transparent 72%);animation:light-sweep 18s linear infinite}
 @keyframes light-sweep{from{background-position:0 0}to{background-position:100vw 0}}
-main{max-width:850px;margin:auto;padding:24px 20px 70px}
+main{max-width:1040px;margin:auto;padding:24px 20px 70px}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#c6d7e8}
 .crest{width:42px;height:42px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;box-shadow:0 0 25px #1689e855}
 .hero{min-height:82vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:55px 0 35px}
@@ -44,6 +44,13 @@ section.message{margin:15px auto 0;padding:clamp(25px,6vw,48px);border:1px solid
 h2{font-size:clamp(1.8rem,6vw,3rem);letter-spacing:-.04em;margin:12px 0 20px}
 .message p{color:#d4deea;font-size:1.06rem;line-height:1.9;margin:0 0 15px}
 .signature{margin-top:28px!important;color:#fff!important;font-weight:800}.signature span{display:block;color:#8bcaff;font-size:.85rem;font-weight:500;margin-top:5px}
+.extra-section{margin:28px auto;padding:clamp(24px,5vw,42px);border:1px solid #ffffff20;border-radius:25px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 20px 60px #0002}
+.section-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}.section-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#1689d522;border:1px solid #8bcaff55;font-size:1.4rem}
+.section-head h2{margin:0}.section-head p{margin:5px 0 0;color:#9fb4ca;font-size:.9rem}
+.wishes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.wish{padding:22px 18px;border-radius:18px;background:#ffffff09;border:1px solid #ffffff16;transition:transform .25s,border-color .25s}.wish:hover{transform:translateY(-6px);border-color:#8bcaff88}.wish .emoji{font-size:1.8rem}.wish h3{margin:12px 0 7px;font-size:1.08rem}.wish p{margin:0;color:#b8c7d8;line-height:1.65;font-size:.92rem}
+.scoreboard{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.score{padding:22px 12px;text-align:center;border-radius:16px;background:linear-gradient(145deg,#0c3153,#091c32);border:1px solid #ffffff1c}.score strong{display:block;font-size:clamp(1.8rem,5vw,2.8rem);color:#8bcaff;letter-spacing:-.05em}.score span{font-size:.72rem;letter-spacing:.12em;color:#b8c7d8;text-transform:uppercase}
+.pitch{position:relative;overflow:hidden;border:1px solid #ffffff22;border-radius:22px;padding:30px 20px;text-align:center;background:repeating-linear-gradient(90deg,#0b573e 0 12.5%,#0d6345 12.5% 25%);box-shadow:inset 0 0 60px #001b14}.pitch:before{content:"";position:absolute;inset:12px;border:1px solid #ffffff55;border-radius:14px;pointer-events:none}.pitch:after{content:"";position:absolute;left:50%;top:12px;bottom:12px;border-left:1px solid #ffffff55}.pitch>*{position:relative;z-index:1}.pitch h2{margin:0 0 10px}.pitch p{max-width:570px;margin:0 auto;color:#e2f5eb;line-height:1.8}
+@media(max-width:650px){.wishes{grid-template-columns:1fr}.wish{display:grid;grid-template-columns:44px 1fr;column-gap:12px}.wish .emoji{grid-row:span 2}.wish h3{margin:0 0 5px}.scoreboard{gap:7px}.score{padding:17px 6px}.score span{font-size:.61rem}}
 .final{padding:75px 10px 30px;text-align:center}.final .star{display:inline-block;animation:star-bounce 2.4s ease-in-out infinite}@keyframes star-bounce{50%{transform:translateY(-10px) rotate(5deg);filter:drop-shadow(0 0 15px #8bcaff)}}.final .star{font-size:2rem}.final h2{font-size:clamp(2.2rem,8vw,4rem);margin:12px 0}.final p{color:var(--muted);line-height:1.7}
 footer{text-align:center;color:#728ba4;font-size:.72rem;letter-spacing:.12em;margin-top:35px}
 .hidden{display:none}.reveal{animation:appear .8s ease both}
@@ -72,13 +79,19 @@ footer{text-align:center;color:#728ba4;font-size:.72rem;letter-spacing:.12em;mar
 <p>Tu merece um baita dia. Aproveita muito!</p>
 <p class="signature">Com carinho, do teu filho. <span>💙🤍🖤</span></p>
 </section>
+<section class="extra-section hidden" id="wishes"><div class="section-head"><div class="section-icon">✨</div><div><div class="label">O que importa de verdade</div><h2>Um novo ciclo merece coisas boas.</h2><p>Que não faltem motivos pra sorrir.</p></div></div><div class="wishes">
+<article class="wish"><div class="emoji">💙</div><h3>Saúde e paz</h3><p>Que venham dias tranquilos, energia boa e saúde pra aproveitar cada momento.</p></article>
+<article class="wish"><div class="emoji">🥳</div><h3>Muitas alegrias</h3><p>Que a vida traga surpresas boas, risadas sinceras e histórias legais pra contar.</p></article>
+<article class="wish"><div class="emoji">🏆</div><h3>Grandes conquistas</h3><p>Que teus planos deem certo e que cada vitória seja comemorada como merece.</p></article></div></section>
+<section class="extra-section hidden" id="numbers"><div class="section-head"><div class="section-icon">📊</div><div><div class="label">Números da partida</div><h2>Uma temporada de respeito.</h2><p>Estatísticas oficiais do carinho — sem recurso ao VAR.</p></div></div><div class="scoreboard"><div class="score"><strong>10/10</strong><span>Nota como pai</span></div><div class="score"><strong>100%</strong><span>Torcida a favor</span></div><div class="score"><strong>∞</strong><span>Carinho da família</span></div></div></section>
+<section class="extra-section hidden" id="field"><div class="pitch"><div class="label" style="color:#d4f5e4">Apita o árbitro...</div><h2>Hoje é dia de comemorar!</h2><p>Que o próximo capítulo venha cheio de bons momentos. A torcida continua aqui, hoje e sempre. Feliz aniversário, painho!</p></div></section>
 <section class="final hidden" id="final"><div class="star">🏟️ ⭐ 🏟️</div><h2>Tu é nota 10,<br>pai.</h2><p>Feliz aniversário. Te amo! 💙</p><button id="again">Ver de novo ↻</button></section>
 <footer>FEITO COM CARINHO · E UM POUCO DE FUTEBOL</footer>
 </main>
 <script>
-const openBtn=document.getElementById('open'),message=document.getElementById('message'),finalSection=document.getElementById('final');
+const openBtn=document.getElementById('open'),message=document.getElementById('message'),finalSection=document.getElementById('final'),extraSections=['wishes','numbers','field'].map(id=>document.getElementById(id));
 function confetti(){for(let i=0;i<110;i++){const el=document.createElement('i');el.className='confetti';el.style.left=Math.random()*100+'vw';el.style.animationDuration=(2.5+Math.random()*3)+'s';el.style.animationDelay=Math.random()*.8+'s';el.style.background=['#1689d5','#f4f7fb','#111827','#8bcaff'][i%4];document.body.appendChild(el);setTimeout(()=>el.remove(),6500)}}
-openBtn.addEventListener('click',()=>{message.classList.remove('hidden');message.classList.add('reveal');finalSection.classList.remove('hidden');finalSection.classList.add('reveal');openBtn.textContent='Homenagem aberta ✓';openBtn.disabled=true;confetti();message.scrollIntoView({behavior:'smooth',block:'center'})});
-document.getElementById('again').addEventListener('click',()=>{message.classList.add('hidden');finalSection.classList.add('hidden');openBtn.disabled=false;openBtn.textContent='Abrir minha homenagem ↓';window.scrollTo({top:0,behavior:'smooth'})});
+openBtn.addEventListener('click',()=>{message.classList.remove('hidden');message.classList.add('reveal');extraSections.forEach((section,i)=>{section.classList.remove('hidden');section.classList.add('reveal');section.style.animationDelay=(.15*(i+1))+'s'});finalSection.classList.remove('hidden');finalSection.classList.add('reveal');openBtn.textContent='Homenagem aberta ✓';openBtn.disabled=true;confetti();message.scrollIntoView({behavior:'smooth',block:'center'})});
+document.getElementById('again').addEventListener('click',()=>{message.classList.add('hidden');extraSections.forEach(section=>section.classList.add('hidden'));finalSection.classList.add('hidden');openBtn.disabled=false;openBtn.textContent='Abrir minha homenagem ↓';window.scrollTo({top:0,behavior:'smooth'})});
 </script>
 </body></html>
