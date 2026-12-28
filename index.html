@@ -58,6 +58,21 @@ footer{text-align:center;color:#728ba4;font-size:.72rem;letter-spacing:.12em;mar
 .confetti{position:fixed;top:-20px;width:7px;height:12px;pointer-events:none;z-index:5;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+.photo-hero{width:min(100%,820px);height:clamp(190px,34vw,330px);margin:28px auto 0;position:relative;overflow:hidden;border-radius:24px;border:1px solid #ffffff35;box-shadow:0 25px 65px #0008}
+.photo-hero img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.08)}
+.photo-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#04101fe8,transparent 72%),linear-gradient(90deg,#06142655,transparent 65%)}
+.photo-hero figcaption{position:absolute;z-index:1;left:22px;bottom:18px;color:#fff;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;text-shadow:0 2px 10px #000}
+.photo-gallery{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin-top:24px}
+.photo-card{margin:0;overflow:hidden;border-radius:18px;background:#ffffff0a;border:1px solid #ffffff20;min-width:0}
+.photo-card img{display:block;width:100%;height:190px;object-fit:cover;transition:transform .5s}
+.photo-card:hover img{transform:scale(1.045)}
+.photo-card figcaption{padding:12px 14px;color:#b8c7d8;font-size:.78rem;line-height:1.5}
+.photo-card strong{display:block;color:#f5f7fb;font-size:.9rem;margin-bottom:3px}
+.photo-credit{font-size:.68rem;color:#7f9ab4;margin-top:12px;line-height:1.5}
+.photo-credit a{color:#9bcfff}
+@media(max-width:650px){.photo-gallery{grid-template-columns:1fr 1fr}.photo-card:first-child{grid-column:1/-1}.photo-card img{height:145px}.photo-card:first-child img{height:190px}}
+
 </style>
 </head>
 <body>
@@ -68,6 +83,7 @@ footer{text-align:center;color:#728ba4;font-size:.72rem;letter-spacing:.12em;mar
 <div class="kicker">Hoje a escalação é especial</div>
 <h1>Feliz aniversário,<span>Pai!</span></h1>
 <p class="subtitle">Tem gente que merece todos os aplausos. Hoje, a torcida é toda tua.</p>
+<figure class="photo-hero"><img src="https://s2-ge.glbimg.com/opdKd_NaztD-NTiZPOGkKwc5hUI%3D/2480x0/https%3A/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/L/1/13c9IsTGG1ebfpUFMAnA/54094929112-a1c984cb95-o.jpg" alt="Torcida do Grêmio com bandeiras tricolores na arquibancada" loading="eager"><figcaption>Uma paixão que atravessa gerações</figcaption></figure>
 <div class="shirt-wrap" aria-label="Camisa tricolor número 10"><div class="shirt"><div class="shirt-name">PAI</div><div class="shirt-number">10</div></div></div>
 <button id="open">Abrir minha homenagem ↓</button><div class="scroll">Preparado para a surpresa?</div>
 </header>
@@ -79,6 +95,15 @@ footer{text-align:center;color:#728ba4;font-size:.72rem;letter-spacing:.12em;mar
 <p>Tu merece um baita dia. Aproveita muito!</p>
 <p class="signature">Com carinho, do teu filho. <span>💙🤍🖤</span></p>
 </section>
+<section class="extra-section hidden" id="gremio-gallery">
+<div class="section-head"><div class="section-icon">🏟️</div><div><div class="label">Paixão tricolor</div><h2>Tem coisas que não se explicam.</h2><p>Se sentem. Se cantam. Se levam pra vida.</p></div></div>
+<div class="photo-gallery">
+<figure class="photo-card"><img src="https://s2-ge.glbimg.com/opdKd_NaztD-NTiZPOGkKwc5hUI%3D/2480x0/https%3A/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/L/1/13c9IsTGG1ebfpUFMAnA/54094929112-a1c984cb95-o.jpg" alt="Torcida gremista reunida na Arena" loading="lazy"><figcaption><strong>A torcida</strong>Uma só voz nas arquibancadas.</figcaption></figure>
+<figure class="photo-card"><img src="https://www.rbsdirect.com.br/filestore/6/3/7/6/5/8/5_f9deca91bb9b4b1/5856736_baf7cf5c7186249.jpg?a=c&format=webp&h=1600&w=1600" alt="Jogadores do Grêmio agradecem à torcida" loading="lazy"><figcaption><strong>O reconhecimento</strong>O time e a torcida, juntos.</figcaption></figure>
+<figure class="photo-card"><img src="https://lncimg.lance.com.br/uploads/2023/04/08/6431fdf856c6a.jpeg" alt="Comemoração de título do Grêmio" loading="lazy"><figcaption><strong>As conquistas</strong>Momentos pra guardar.</figcaption></figure>
+</div>
+<p class="photo-credit">Fotos: <a href="https://ge.globo.com/rs/futebol/times/gremio/" target="_blank" rel="noopener">ge</a>, <a href="https://gauchazh.clicrbs.com.br/" target="_blank" rel="noopener">GZH</a> e <a href="https://www.lance.com.br/gremio/" target="_blank" rel="noopener">Lance!</a>.</p>
+</section>
 <section class="extra-section hidden" id="wishes"><div class="section-head"><div class="section-icon">✨</div><div><div class="label">O que importa de verdade</div><h2>Um novo ciclo merece coisas boas.</h2><p>Que não faltem motivos pra sorrir.</p></div></div><div class="wishes">
 <article class="wish"><div class="emoji">💙</div><h3>Saúde e paz</h3><p>Que venham dias tranquilos, energia boa e saúde pra aproveitar cada momento.</p></article>
 <article class="wish"><div class="emoji">🥳</div><h3>Muitas alegrias</h3><p>Que a vida traga surpresas boas, risadas sinceras e histórias legais pra contar.</p></article>
@@ -89,7 +114,7 @@ footer{text-align:center;color:#728ba4;font-size:.72rem;letter-spacing:.12em;mar
 <footer>FEITO COM CARINHO · E UM POUCO DE FUTEBOL</footer>
 </main>
 <script>
-const openBtn=document.getElementById('open'),message=document.getElementById('message'),finalSection=document.getElementById('final'),extraSections=['wishes','numbers','field'].map(id=>document.getElementById(id));
+const openBtn=document.getElementById('open'),message=document.getElementById('message'),finalSection=document.getElementById('final'),extraSections=['gremio-gallery','wishes','numbers','field'].map(id=>document.getElementById(id));
 function confetti(){for(let i=0;i<110;i++){const el=document.createElement('i');el.className='confetti';el.style.left=Math.random()*100+'vw';el.style.animationDuration=(2.5+Math.random()*3)+'s';el.style.animationDelay=Math.random()*.8+'s';el.style.background=['#1689d5','#f4f7fb','#111827','#8bcaff'][i%4];document.body.appendChild(el);setTimeout(()=>el.remove(),6500)}}
 openBtn.addEventListener('click',()=>{message.classList.remove('hidden');message.classList.add('reveal');extraSections.forEach((section,i)=>{section.classList.remove('hidden');section.classList.add('reveal');section.style.animationDelay=(.15*(i+1))+'s'});finalSection.classList.remove('hidden');finalSection.classList.add('reveal');openBtn.textContent='Homenagem aberta ✓';openBtn.disabled=true;confetti();message.scrollIntoView({behavior:'smooth',block:'center'})});
 document.getElementById('again').addEventListener('click',()=>{message.classList.add('hidden');extraSections.forEach(section=>section.classList.add('hidden'));finalSection.classList.add('hidden');openBtn.disabled=false;openBtn.textContent='Abrir minha homenagem ↓';window.scrollTo({top:0,behavior:'smooth'})});
