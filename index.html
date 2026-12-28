@@ -144,6 +144,20 @@ h1{font-size:17vw;margin:10px 0 8px}
 .crowd-panel.bandeirao .crowd-stands,.crowd-panel.bandeirao .crowd-message{z-index:1;text-shadow:0 2px 8px #000}
 @keyframes bandeirao{0%,100%{transform:perspective(500px) rotateX(0) skewY(0);scale:1}50%{transform:perspective(500px) rotateX(18deg) skewY(-3deg);scale:1.04}}
 
+
+/* Ilustrações vetoriais no lugar dos emojis */
+.particula-tricolor{width:11px;height:11px;border-radius:3px;background:#1689d5;box-shadow:0 0 0 3px #f5f7fb,0 0 0 6px #111820}.illustration{width:38px;height:38px;display:block;filter:drop-shadow(0 4px 8px #0005)}
+.section-icon .illustration{width:34px;height:34px}
+.wish .illustration{width:42px;height:42px}
+.tricolor-dots{display:flex!important;gap:8px;align-items:center}
+.tricolor-dots i{display:block;width:10px;height:10px;border-radius:50%}
+.tricolor-dots i:nth-child(1){background:#1689d5}.tricolor-dots i:nth-child(2){background:#f5f7fb}.tricolor-dots i:nth-child(3){background:#111820}
+.crowd-stands{height:92px;overflow:hidden;border-radius:12px;border:1px solid #ffffff55;box-shadow:0 8px 25px #0006}
+.crowd-stands img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 45%;filter:saturate(1.15)}
+.final .star{display:flex;align-items:center;justify-content:center;gap:16px}
+.final .star .illustration{width:42px;height:42px}
+.final .star span{font-size:.75rem;letter-spacing:.25em;font-weight:800;color:#9bd5ff}
+
 </style>
 </head>
 <body>
@@ -165,11 +179,11 @@ h1{font-size:17vw;margin:10px 0 8px}
 <p>Eu talvez não fale isso tanto quanto deveria, mas sou muito grato por ter tu na minha vida. Obrigado por tudo que fazes, pelos momentos que compartilhamos e por estar presente do teu jeito.</p>
 <p>Que teu novo ano venha cheio de saúde, tranquilidade, alegrias e muitos motivos pra comemorar — dentro e fora de campo.</p>
 <p>Tu merece um baita dia. Aproveita muito!</p>
-<p class="signature">Com carinho, do teu filho. <span>💙🤍🖤</span></p>
+<p class="signature">Com carinho, do teu filho. <span class="tricolor-dots"><i></i><i></i><i></i></span></p>
 </section>
 
 <section class="extra-section hidden" id="gremio-gallery">
-<div class="section-head"><div class="section-icon">🏟️</div><div><div class="label">Paixão tricolor</div><h2>Tem coisas que não se explicam.</h2><p>Se sentem. Se cantam. Se levam pra vida.</p></div></div>
+<div class="section-head"><div class="section-icon"><svg class="illustration" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 25 32 9l24 16v27H8z" fill="#1689d5" opacity=".22"/><path d="M8 25 32 9l24 16M13 28v22m38-22v22M8 52h48" fill="none" stroke="#9bd5ff" stroke-width="3" stroke-linecap="round"/><path d="M20 32h24v20H20z" fill="#f5f7fb"/><path d="M28 32v20m8-20v20" stroke="#1689d5" stroke-width="5"/></svg></div><div><div class="label">Paixão tricolor</div><h2>Tem coisas que não se explicam.</h2><p>Se sentem. Se cantam. Se levam pra vida.</p></div></div>
 <div class="photo-gallery">
 <figure class="photo-card"><img src="https://s2-ge.glbimg.com/opdKd_NaztD-NTiZPOGkKwc5hUI%3D/2480x0/https%3A/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/L/1/13c9IsTGG1ebfpUFMAnA/54094929112-a1c984cb95-o.jpg" alt="Torcida gremista reunida na Arena" loading="lazy"><figcaption><strong>A torcida</strong>Uma só voz nas arquibancadas.</figcaption></figure>
 <figure class="photo-card"><img src="https://www.rbsdirect.com.br/filestore/6/3/7/6/5/8/5_f9deca91bb9b4b1/5856736_baf7cf5c7186249.jpg?a=c&format=webp&h=1600&w=1600" alt="Jogadores do Grêmio agradecem à torcida" loading="lazy"><figcaption><strong>O reconhecimento</strong>O time e a torcida, juntos.</figcaption></figure>
@@ -179,29 +193,29 @@ h1{font-size:17vw;margin:10px 0 8px}
 </section>
 
 <section class="extra-section hidden" id="arquibancada">
-<div class="section-head"><div class="section-icon">🏟️</div><div><div class="label">Comanda a arquibancada</div><h2>A Arena é tua, Pai!</h2><p>Escolhe como a torcida vai comemorar. Hoje vale fazer barulho!</p></div></div>
+<div class="section-head"><div class="section-icon"><svg class="illustration" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 25 32 9l24 16v27H8z" fill="#1689d5" opacity=".22"/><path d="M8 25 32 9l24 16M13 28v22m38-22v22M8 52h48" fill="none" stroke="#9bd5ff" stroke-width="3" stroke-linecap="round"/><path d="M20 32h24v20H20z" fill="#f5f7fb"/><path d="M28 32v20m8-20v20" stroke="#1689d5" stroke-width="5"/></svg></div><div><div class="label">Comanda a arquibancada</div><h2>A Arena é tua, Pai!</h2><p>Escolhe como a torcida vai comemorar. Hoje vale fazer barulho!</p></div></div>
 <div class="crowd-panel" id="crowd-panel">
   <div class="crowd-lights"><span></span><span></span><span></span><span></span><span></span></div>
-  <div class="crowd-stands" aria-hidden="true">🙌　💙　🙌　🤍　🙌　🖤　🙌</div>
+  <div class="crowd-stands" aria-hidden="true"><img src="https://s2-ge.glbimg.com/opdKd_NaztD-NTiZPOGkKwc5hUI%3D/2480x0/https%3A/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2024/L/1/13c9IsTGG1ebfpUFMAnA/54094929112-a1c984cb95-o.jpg" alt=""></div>
   <div class="crowd-message" id="crowd-message" aria-live="polite">A torcida está esperando teu comando...</div>
 </div>
 <div class="crowd-controls">
-  <button type="button" data-cheer="flag">Abrir o bandeirão 🏳️</button>
-  <button type="button" data-cheer="lights">Acender a Arena ✨</button>
-  <button type="button" data-cheer="confetti">Chuva tricolor 🎉</button>
+  <button type="button" data-cheer="flag">Abrir o bandeirão</button>
+  <button type="button" data-cheer="lights">Acender a Arena</button>
+  <button type="button" data-cheer="confetti">Chuva tricolor</button>
 </div>
 </section>
 
-<section class="extra-section hidden" id="wishes"><div class="section-head"><div class="section-icon">✨</div><div><div class="label">O que importa de verdade</div><h2>Um novo ciclo merece coisas boas.</h2><p>Que não faltem motivos pra sorrir.</p></div></div><div class="wishes">
-<article class="wish"><div class="emoji">💙</div><h3>Saúde e paz</h3><p>Que venham dias tranquilos, energia boa e saúde pra aproveitar cada momento.</p></article>
-<article class="wish"><div class="emoji">🥳</div><h3>Muitas alegrias</h3><p>Que a vida traga surpresas boas, risadas sinceras e histórias legais pra contar.</p></article>
-<article class="wish"><div class="emoji">🏆</div><h3>Grandes conquistas</h3><p>Que teus planos deem certo e que cada vitória seja comemorada como merece.</p></article></div></section>
+<section class="extra-section hidden" id="wishes"><div class="section-head"><div class="section-icon"><svg class="illustration" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54S7 39 7 21C7 8 24 5 32 19 40 5 57 8 57 21c0 18-25 33-25 33Z" fill="#1689d5" stroke="#bfe5ff" stroke-width="3" stroke-linejoin="round"/><path d="M14 25c2-7 8-9 13-6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div><div><div class="label">O que importa de verdade</div><h2>Um novo ciclo merece coisas boas.</h2><p>Que não faltem motivos pra sorrir.</p></div></div><div class="wishes">
+<article class="wish"><div class="emoji"><svg class="illustration" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54S7 39 7 21C7 8 24 5 32 19 40 5 57 8 57 21c0 18-25 33-25 33Z" fill="#1689d5" stroke="#bfe5ff" stroke-width="3" stroke-linejoin="round"/><path d="M14 25c2-7 8-9 13-6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div><h3>Saúde e paz</h3><p>Que venham dias tranquilos, energia boa e saúde pra aproveitar cada momento.</p></article>
+<article class="wish"><div class="emoji"><svg class="illustration" viewBox="0 0 64 64" aria-hidden="true"><path d="m15 50 17-38 17 38z" fill="#1689d5" stroke="#bfe5ff" stroke-width="3" stroke-linejoin="round"/><path d="M23 34h18M20 42h25" stroke="#fff" stroke-width="4"/><path d="m10 13 5 5m34-7-4 6M31 5v7m22 16 6-2" stroke="#bfe5ff" stroke-width="3" stroke-linecap="round"/></svg></div><h3>Muitas alegrias</h3><p>Que a vida traga surpresas boas, risadas sinceras e histórias legais pra contar.</p></article>
+<article class="wish"><div class="emoji"><svg class="illustration" viewBox="0 0 64 64" aria-hidden="true"><path d="M19 10h26v14c0 12-6 18-13 18s-13-6-13-18z" fill="#1689d5" stroke="#bfe5ff" stroke-width="3"/><path d="M19 16H9v7c0 9 5 13 14 13M45 16h10v7c0 9-5 13-14 13M32 42v9m-12 5h24M25 51h14" fill="none" stroke="#bfe5ff" stroke-width="3" stroke-linecap="round"/></svg></div><h3>Grandes conquistas</h3><p>Que teus planos deem certo e que cada vitória seja comemorada como merece.</p></article></div></section>
 
-<section class="extra-section hidden" id="numbers"><div class="section-head"><div class="section-icon">📊</div><div><div class="label">Números da partida</div><h2>Uma temporada de respeito.</h2><p>Estatísticas oficiais do carinho — sem recurso ao VAR.</p></div></div><div class="scoreboard"><div class="score"><strong>10/10</strong><span>Nota como pai</span></div><div class="score"><strong>100%</strong><span>Torcida a favor</span></div><div class="score"><strong>∞</strong><span>Carinho da família</span></div></div></section>
+<section class="extra-section hidden" id="numbers"><div class="section-head"><div class="section-icon"><svg class="illustration" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 53V11m0 42h46" stroke="#bfe5ff" stroke-width="3" stroke-linecap="round"/><path d="m17 42 11-12 9 6 15-19" fill="none" stroke="#1689d5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 17h9v9" fill="none" stroke="#bfe5ff" stroke-width="3"/></svg></div><div><div class="label">Números da partida</div><h2>Uma temporada de respeito.</h2><p>Estatísticas oficiais do carinho — sem recurso ao VAR.</p></div></div><div class="scoreboard"><div class="score"><strong>10/10</strong><span>Nota como pai</span></div><div class="score"><strong>100%</strong><span>Torcida a favor</span></div><div class="score"><strong>∞</strong><span>Carinho da família</span></div></div></section>
 
 <section class="extra-section hidden" id="field"><div class="pitch"><div class="label" style="color:#d4f5e4">Apita o árbitro...</div><h2>Hoje é dia de comemorar!</h2><p>Que o próximo capítulo venha cheio de bons momentos. A torcida continua aqui, hoje e sempre. Feliz aniversário, Pai!</p></div></section>
 
-<section class="final hidden" id="final"><div class="star">🏟️ ⭐ 🏟️</div><h2>Tu é nota 10,<br>pai.</h2><p>Feliz aniversário. Te amo! 💙</p><button id="again">Ver de novo ↻</button></section>
+<section class="final hidden" id="final"><div class="star"><svg class="illustration" viewBox="0 0 64 64" aria-hidden="true"><path d="m32 5 8 18 19 2-14 13 4 20-17-10-17 10 4-20L5 25l19-2z" fill="#1689d5" stroke="#bfe5ff" stroke-width="3" stroke-linejoin="round"/></svg><span>ARENA TRICOLOR</span><svg class="illustration" viewBox="0 0 64 64" aria-hidden="true"><path d="m32 5 8 18 19 2-14 13 4 20-17-10-17 10 4-20L5 25l19-2z" fill="#1689d5" stroke="#bfe5ff" stroke-width="3" stroke-linejoin="round"/></svg></div><h2>Tu é nota 10,<br>pai.</h2><p>Feliz aniversário. Te amo! 💙</p><button id="again">Ver de novo ↻</button></section>
 
 <footer>FEITO COM CARINHO · E UM POUCO DE FUTEBOL</footer>
 </main>
@@ -225,13 +239,13 @@ h1{font-size:17vw;margin:10px 0 8px}
     }
   }
 
-  function estoura(x, y, emoji = '💙') {
+  function estoura(x, y) {
     if (calmo) return;
     for (let i = 0; i < 8; i++) {
       const p = document.createElement('i');
       const a = i / 8 * Math.PI * 2;
       p.className = 'particula';
-      p.textContent = emoji;
+      p.classList.add('particula-tricolor');
       p.style.cssText = `left:${x}px;top:${y}px;--x:${Math.cos(a) * 90}px;--y:${Math.sin(a) * 90}px`;
       document.body.append(p);
       setTimeout(() => p.remove(), 900);
@@ -307,10 +321,10 @@ h1{font-size:17vw;margin:10px 0 8px}
     if (navigator.vibrate) navigator.vibrate(40);
   });
   $$('.wish').forEach(w => w.addEventListener('click', e => {
-    estoura(e.clientX, e.clientY, w.querySelector('.emoji').textContent);
+    estoura(e.clientX, e.clientY);
     if (navigator.vibrate) navigator.vibrate(25);
   }));
-  $('.final .star').addEventListener('click', e => estoura(e.clientX, e.clientY, '⭐'));
+  $('.final .star').addEventListener('click', e => estoura(e.clientX, e.clientY));
 })();
 </script>
 </body>
